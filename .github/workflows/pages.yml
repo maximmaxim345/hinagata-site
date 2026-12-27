@@ -1,0 +1,78 @@
+name: Prepare or publish Hinagata
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Full commit SHA from maximmaxim345/hinagata
+        required: true
+        type: string
+      publish:
+        description: Publish to GitHub Pages with the public Impressum
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.publish && 'pages' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require an exact source revision
+        env:
+          SOURCE_SHA: ${{ inputs.source }}
+        run: '[[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Get the website assets
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: maximmaxim345/hinagata
+          ref: ${{ inputs.source }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /site/
+            /crates/icara/marks/hinagata.svg
+            /crates/cadara/favicon.svg
+      - name: Check the templates and build with sample details
+        run: |
+          python3 -B -m unittest discover -s ci/tests
+          python3 -I ci/assemble.py source _site
+          python3 -I ci/impressum.py _site --preview
+      - name: Render the public Impressum
+        if: inputs.publish
+        env:
+          IMPRESSUM_NAME: ${{ secrets.IMPRESSUM_NAME }}
+          IMPRESSUM_ADDRESS: ${{ secrets.IMPRESSUM_ADDRESS }}
+          IMPRESSUM_EMAIL: ${{ secrets.IMPRESSUM_EMAIL }}
+          IMPRESSUM_DETAILS: ${{ secrets.IMPRESSUM_DETAILS }}
+        run: python3 -I ci/impressum.py _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        if: inputs.publish
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

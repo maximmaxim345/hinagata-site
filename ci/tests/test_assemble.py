@@ -1,0 +1,78 @@
+"""Check which files and links go into the public site."""
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+class AssemblyTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.out = self.root / "_site"
+        self.site = self.root / "source/site"
+        for path in ("fonts", "scenes", "media"):
+            (self.site / path).mkdir(parents=True)
+        for file in (
+            "style.css", "logo.svg", "main.js", "lamp.js", "render.js", "photos.js",
+            "assemble.sh", "pack-lamp.mjs", "media/lamp.bin.gz", "scenes/model.js",
+            "fonts/FiraSans-LICENSE.txt", "robots.txt", "CNAME",
+            "../crates/cadara/favicon.svg", "../crates/icara/marks/hinagata.svg",
+        ):
+            target = self.site / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(file)
+        self.home = self.site / "index.html"
+        self.home.write_text(
+            '<link href="app/favicon.svg"><a href="app/">Open</a>'
+            '<a href="app/?open=lamp">Lamp</a>'
+            '<footer><a href="https://github.com/maximmaxim345/cadara/issues">Issues</a>'
+            '<a href="impressum/">Impressum</a></footer>'
+        )
+
+    def build(self, expected_error=None):
+        script = Path(__file__).resolve().parents[1] / "assemble.py"
+        run = subprocess.run(
+            [sys.executable, "-I", script, self.root / "source", self.out],
+            capture_output=True, text=True,
+        )
+        if expected_error:
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(expected_error, run.stderr)
+        else:
+            self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_links_and_files(self):
+        (self.root / "source/target").symlink_to(self.root)
+        self.build()
+        html = (self.out / "index.html").read_text()
+        self.assertIn('href="https://cad.hinagata.app/"', html)
+        self.assertIn('href="https://cad.hinagata.app/?open=lamp"', html)
+        self.assertIn('href="https://github.com/maximmaxim345/hinagata/issues"', html)
+        self.assertIn('href="favicon.svg"', html)
+        for file in ("mark.svg", "favicon.svg", "fonts/FiraSans-LICENSE.txt",
+                     "scenes/model.js", "media/lamp.bin.gz"):
+            self.assertTrue((self.out / file).is_file())
+        for file in ("assemble.sh", "pack-lamp.mjs", "CNAME", "robots.txt", "app"):
+            self.assertFalse((self.out / file).exists())
+
+    def test_missing_notice_link(self):
+        self.home.write_text(self.home.read_text().replace("impressum/", ""))
+        self.build("footer")
+
+    def test_link_outside_site(self):
+        (self.site / "media/other").symlink_to(self.root)
+        self.build("symbolic links")
+
+    def test_redirected_parent(self):
+        crates = self.root / "source/crates"
+        crates.rename(self.root / "other")
+        crates.symlink_to(self.root / "other")
+        self.build("symbolic links")
+
+    def test_missing_brand(self):
+        (self.site / "../crates/icara/marks/hinagata.svg").unlink()
+        self.build("both marks")
