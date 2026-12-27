@@ -30,6 +30,7 @@ class AssemblyTest(unittest.TestCase):
             '<link href="app/favicon.svg"><a href="app/">Open</a>'
             '<a href="app/?open=lamp">Lamp</a>'
             '<footer><a href="https://github.com/maximmaxim345/cadara/issues">Issues</a>'
+            '<a href="privacy/">Privacy</a>'
             '<a href="impressum/">Impressum</a></footer>'
         )
 
@@ -58,6 +59,24 @@ class AssemblyTest(unittest.TestCase):
             self.assertTrue((self.out / file).is_file())
         for file in ("assemble.sh", "pack-lamp.mjs", "CNAME", "robots.txt", "app"):
             self.assertFalse((self.out / file).exists())
+
+    def test_privacy_pages(self):
+        self.build()
+        self.assertTrue((self.out / "privacy.css").is_file())
+        for page, lang, other in (("privacy", "en", "datenschutz"), ("datenschutz", "de", "privacy")):
+            with self.subTest(page=page):
+                html = (self.out / page / "index.html").read_text(encoding="utf-8")
+                self.assertIn(f'<html lang="{lang}">', html)
+                self.assertIn('<meta name="robots" content="noindex, nosnippet" />', html)
+                for link in ("../impressum/", f"../{other}/", "../style.css", "../privacy.css"):
+                    self.assertIn(f'href="{link}"', html)
+                self.assertNotIn("<script", html)
+                self.assertNotIn("mailto:", html)
+                self.assertNotIn("@", html)
+
+    def test_missing_privacy_link(self):
+        self.home.write_text(self.home.read_text().replace("privacy/", ""))
+        self.build("privacy link must be in the footer")
 
     def test_missing_notice_link(self):
         self.home.write_text(self.home.read_text().replace("impressum/", ""))

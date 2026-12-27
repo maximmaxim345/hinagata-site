@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nosnippet" />
+    <meta name="theme-color" content="#efeeeb" />
+    <title>Datenschutz | Hinagata</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../privacy.css" />
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Startseite und Sprache">
+        <a class="home" href="../"><img src="../mark.svg" alt="" width="34" height="34" />Hinagata</a>
+        <a href="../privacy/" lang="en" hreflang="en">English</a>
+      </nav>
+      <h1>Datenschutz</h1>
+      <p class="intro">Du kannst ohne Konto konstruieren. Hinagata speichert deine Projekte in deinem Browser. Wer an deiner Sitzung teilnehmen darf, kann eine Kopie des gesamten Projekts behalten. Das gilt auch bei reinem Lesezugriff.</p>
+      <p>Für hinagata.app, den Editor unter cad.hinagata.app und den Verbindungsdienst unter signal.hinagata.app ist die im <a href="../impressum/">Impressum</a> genannte Person verantwortlich. Dort findest du auch die Postanschrift und die E-Mail-Adresse.</p>
+      <nav class="topics" aria-label="Auf dieser Seite">
+        <a href="#browser">Browserspeicher</a>
+        <a href="#sharing">Projekt teilen</a>
+        <a href="#connections">Verbindungen</a>
+        <a href="#rights">Deine Rechte</a>
+      </nav>
+
+      <h2>Wenn du eine Seite aufrufst</h2>
+      <p>GitHub Pages liefert die Website und den Editor aus. GitHub erhält deine IP-Adresse, die angeforderte URL, den Zeitpunkt und Angaben deines Browsers. Dazu kann die Seite gehören, von der du kommst. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">speichert IP-Adressen zur Sicherheit</a>, auch wenn du dort nicht angemeldet bist. Die Speicherdauer richtet sich nach dem Zweck und den gesetzlichen Pflichten von GitHub. Eine feste Frist nennt GitHub für diese Protokolle nicht.</p>
+      <p>Cloudflare beantwortet DNS-Anfragen für die Domain und kann dabei den angefragten Namen und die Adresse des anfragenden DNS-Servers sehen. Die Seiten selbst ruft dein Browser direkt bei GitHub ab. Schriften und Bilder laden wir von der eigenen Website. Wir setzen keine Besucheranalyse ein. Links zum Quellcode und zu öffentlichen Fehlermeldungen führen zu GitHub. Veröffentliche dort keine vertraulichen Entwürfe oder Sitzungscodes.</p>
+
+      <h2 id="browser">Was dein Browser speichert</h2>
+      <p>Zum Speichern und Wiederherstellen deiner Arbeit nutzt der Editor IndexedDB für Projekte, Verlauf, Kommentare, importierte Dateien, Vorschaubilder, Einstellungen, Sicherungen und zwischengespeicherte Dateien. In localStorage sichert er noch ausstehende Änderungen. Tabs unter cad.hinagata.app im selben Browserprofil teilen sich eine Bibliothek. Eine zufällige Benutzerkennung und dein Anzeigename können im Verlauf mehrerer Projekte stehen. Wenn du deinen Namen änderst, bleiben frühere Einträge bestehen.</p>
+      <p>Lokale Daten bleiben erhalten, bis du sie löschst oder der Browser sie entfernt. Verlauf und Sicherungen können alte Dateien weiter enthalten. Erkennt der Editor einen ungenutzten Anhang, wartet er mindestens 30 Tage, bevor er ihn bei einem späteren Start löscht.</p>
+      <p>Der Editor speichert Zugangsschlüssel für Sitzungen lokal. Ein von dir eingetragenes Relay-Passwort steht im Klartext in den lokalen Einstellungen. Wer auf dein Browserprofil zugreifen kann, könnte sie nutzen. Der Projektexport enthält den Verlauf und die verfügbaren Anhänge. Die Zugangsdaten bleiben auf deinem Gerät. Exportiere wichtige Projekte und schließe alle Tabs des Editors, bevor du die Websitedaten für cad.hinagata.app löschst. Dabei kannst du deine Bibliothek und deinen Sitzungszugang verlieren.</p>
+
+      <h2 id="sharing">Wenn du ein Projekt teilst</h2>
+      <p>Schon vor der Freigabe erhält die einladende Person den Anzeigenamen und die Benutzerkennung des Gastes. Der Gast sieht den Namen der einladenden Person. Die Geräte können die IP-Adresse der Gegenseite erfahren. Vergleicht vor der Freigabe die angezeigten Anfragecodes über einen vertrauenswürdigen Kanal.</p>
+      <p>Nach der Freigabe tauschen die Beteiligten Projektdaten über verschlüsselte WebRTC-Verbindungen aus. Sie können alle Zweige, den Änderungsverlauf, Angaben zur Urheberschaft, Kommentare und Originalanhänge samt Metadaten erhalten. Sie sehen auch Entwürfe, bevor du eine Änderung bestätigst. Offline bearbeitete Inhalte können später synchronisiert werden. Prüfe vor dem Teilen frühere Versionen und Angaben zu anderen Personen, besonders wenn jemand außerhalb des Europäischen Wirtschaftsraums (EWR) teilnimmt.</p>
+      <p>Ein neuer Code ändert bestehende Zugriffsrechte nicht. Wenn du einen Gast entfernst oder die Sitzung beendest, bleiben bereits erhaltene Kopien bestehen. Beim nächsten Start kann der Editor deine Sitzungen automatisch wieder aufnehmen. Gäste können sich beim Öffnen des Projekts erneut verbinden. Bis zu 30 Tage nach einem Codewechsel oder Sitzungsende kann der Editor der einladenden Person den Dienst noch kontaktieren, um zurückkehrende Gäste zu informieren.</p>
+
+      <h2 id="connections">Wie die Geräte sich verbinden</h2>
+      <p>Sitzungen im Browser brauchen einen Vermittlungsdienst, damit die Geräte einander finden. Voreingestellt ist signal.hinagata.app. Cloudflare leitet die Verbindung über einen Tunnel an unseren Server weiter. Beide sehen deine IP-Adresse, Verbindungszeiten, Nachrichtengrößen, Raum- und Verbindungskennungen sowie die erste Hälfte des Sitzungscodes oder eine Kennung für die Rückkehr. Der Editor der einladenden Person speichert eine zufällige Kennung für die Sitzung. Er verwendet sie auch nach einem Neustart oder Codewechsel. So kann der Server diese Anfragen einander zuordnen. Die Geräte verschlüsseln die ausgetauschten Verbindungsdetails. Weder Cloudflare noch unser Vermittlungsdienst erhalten dein Projekt oder die zweite Hälfte des Codes.</p>
+      <p>Unser Vermittlungsdienst führt keinen Verbindungsverlauf. Im Arbeitsspeicher hält er die Daten zur Vermittlung für höchstens zwei Minuten. Erkennt er einen Verbindungsabbruch auf der einladenden Seite, reserviert er den Raum noch zehn Minuten. Zum Schutz vor Missbrauch zählt er je IPv4-Adresse oder IPv6-Netz (/64) die offenen Verbindungen, neu eröffneten Räume, Beitrittsversuche und empfangenen Bytes. Die Zähler verfallen, sobald die letzte Verbindung geschlossen und das Zählfenster von einer Minute abgelaufen ist.</p>
+      <p>Für die Container von Vermittlungsdienst, Proxy und Tunnel ist die Protokollierung ausgeschaltet. Der Proxy kann die letzte fehlerhafte Anfrage oder Antwort samt Kopfzeilen im Arbeitsspeicher behalten, bis eine weitere sie ersetzt oder der Proxy neu startet. Cloudflare kann Verbindungsdaten und Sicherheitsereignisse gesondert protokollieren. Die Speicherdauer richtet sich nach Zweck, Datenart und gesetzlichen Pflichten.</p>
+      <p>In den Verbindungseinstellungen kannst du den Dienst ändern oder entfernen. Als Gast kannst du für eine einzelne Sitzung den Dienst der einladenden Person nutzen. Der Editor merkt ihn sich für die Rückkehr. Wir bieten weder Adressermittlung (STUN) noch Weiterleitung (TURN) an. Andere Dienste können STUN anbieten und so deine IP-Adresse und deinen Port erfahren. Beide Seiten können einen Relay-Server einstellen. Er kann schon beim Verbindungsaufbau Zugangsdaten und Verbindungsdaten erhalten. Leitet er verschlüsselten Datenverkehr weiter, sieht er Adressen, Zeiten und Datenmengen. Prüfe vorher die Datenschutzhinweise des Anbieters.</p>
+
+      <h2>Kontakt und Rechtsgrundlagen</h2>
+      <p>Wenn du uns schreibst, erhalten wir und unser E-Mail-Anbieter deine Adresse, deine Nachricht und deren Anhänge. Wir bewahren den Schriftwechsel auf, bis dein Anliegen geklärt ist. Danach behalten wir ihn nur, soweit gesetzliche Pflichten oder Rechtsansprüche das erfordern.</p>
+      <p>Unsere berechtigten Interessen nach Art. 6 Abs. 1 Buchst. f <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu">DSGVO</a> sind der zuverlässige Betrieb der Website, der Schutz vor Missbrauch, das von dir gewünschte Speichern und Teilen von Projekten und die Beantwortung allgemeiner Anfragen. Anträge zur Ausübung deiner Datenschutzrechte bearbeiten wir zur Erfüllung unserer gesetzlichen Pflichten nach Art. 6 Abs. 1 Buchst. c DSGVO.</p>
+      <p>Für Speicherung und Zugriff auf deinem Gerät, die für ausdrücklich gewünschte Funktionen unbedingt erforderlich sind, gilt <a href="https://www.gesetze-im-internet.de/ttdsg/__25.html">§ 25 Abs. 2 Nr. 2 TDDDG</a>. Du bist weder gesetzlich noch vertraglich zur Angabe von Daten verpflichtet. Ohne Verbindungsdaten können wir keine Seiten ausliefern oder Sitzungen vermitteln. Du kannst allein arbeiten. Wir treffen keine automatisierten Entscheidungen, die für dich rechtliche oder ähnlich erhebliche Folgen haben.</p>
+
+      <h2>Verarbeitung außerhalb des EWR</h2>
+      <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> und <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> können Daten in den USA und anderen Ländern verarbeiten. Beide geben an, nach dem EU-US Data Privacy Framework zertifiziert zu sein. Für die davon erfassten Übermittlungen an teilnehmende US-Empfänger gilt der Angemessenheitsbeschluss der Europäischen Kommission. Für Übermittlungen ohne Angemessenheitsbeschluss nennen die Anbieter EU-Standardvertragsklauseln als Schutzmaßnahme. Eine Kopie der geltenden Garantien kannst du bei uns anfordern.</p>
+
+      <h2 id="rights">Deine Rechte</h2>
+      <p>Über die Kontaktdaten im <a href="../impressum/">Impressum</a> kannst du Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und, soweit anwendbar, Datenübertragbarkeit verlangen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an deinem Wohnort, deinem Arbeitsplatz oder am Ort des vermuteten Verstoßes.</p>
+      <section class="objection">
+        <h2>Dein Widerspruchsrecht</h2>
+        <p>Du kannst einer Verarbeitung auf Grundlage berechtigter Interessen jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben. Wir stellen die Verarbeitung dann ein. Ausnahmen gelten nur, wenn wir zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder wenn wir die Daten zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen brauchen.</p>
+      </section>
+    </main>
+  </body>
+</html>

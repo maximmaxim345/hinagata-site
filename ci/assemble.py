@@ -22,14 +22,21 @@ def assemble(source, output):
     html = html.replace('href="app/', 'href="https://cad.hinagata.app/')
     html = html.replace("github.com/maximmaxim345/cadara", "github.com/maximmaxim345/hinagata")
     body, _, footer = html.partition("<footer>")
-    if 'href="impressum/"' not in footer or 'href="impressum/"' in body:
-        raise ValueError("The Impressum link must be in the footer.")
+    for page in ("privacy", "impressum"):
+        link = f'href="{page}/"'
+        if link not in footer or link in body:
+            raise ValueError(f"The {page} link must be in the footer.")
     for url in ("favicon.svg", "https://cad.hinagata.app/", "https://cad.hinagata.app/?open=lamp"):
         if f'href="{url}"' not in html:
             raise ValueError(f"Missing website link to {url}.")
 
     output.mkdir()
     (output / "index.html").write_text(html, encoding="utf-8")
+    pages = Path(__file__).parent
+    shutil.copyfile(pages / "privacy.css", output / "privacy.css")
+    for page in ("datenschutz", "privacy"):
+        (output / page).mkdir()
+        shutil.copyfile(pages / f"{page}.html", output / page / "index.html")
     shutil.copyfile(mark, output / "mark.svg")
     shutil.copyfile(icon, output / "favicon.svg")
     for folder in ("fonts", "media", "scenes"):

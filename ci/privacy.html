@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nosnippet" />
+    <meta name="theme-color" content="#efeeeb" />
+    <title>Privacy | Hinagata</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../privacy.css" />
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Home and language">
+        <a class="home" href="../"><img src="../mark.svg" alt="" width="34" height="34" />Hinagata</a>
+        <a href="../datenschutz/" lang="de" hreflang="de">Deutsch</a>
+      </nav>
+      <h1>Privacy</h1>
+      <p class="intro">You can design without an account. Hinagata saves your projects in your browser. If you share a session, everyone you admit can keep a copy of the whole project, even with view-only access.</p>
+      <p>The person named in the <a href="../impressum/">legal notice (Impressum)</a> is the controller for hinagata.app, the editor at cad.hinagata.app and the connection service at signal.hinagata.app. The notice gives their postal and email addresses.</p>
+      <nav class="topics" aria-label="On this page">
+        <a href="#browser">Browser storage</a>
+        <a href="#sharing">Sharing</a>
+        <a href="#connections">Connections</a>
+        <a href="#rights">Your rights</a>
+      </nav>
+
+      <h2>When you open a page</h2>
+      <p>GitHub Pages serves the website and editor. GitHub receives your IP address, the requested URL, the time and browser information, which can include the referring page. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs IP addresses for security</a> even if you are signed out. GitHub bases retention on the purpose and its legal obligations. It gives no fixed period for these logs.</p>
+      <p>Cloudflare answers DNS queries for the domain. It can see the name requested and the address of the DNS resolver. Requests for the pages themselves go directly to GitHub. We serve fonts and images with the site and use no visitor analytics. Links to the source code and public issue tracker take you to GitHub. Keep private designs and session codes out of public reports.</p>
+
+      <h2 id="browser">What your browser keeps</h2>
+      <p>To save and restore your work, the editor uses IndexedDB for projects, history, comments, imported files, previews, settings, backups and cached files. It uses localStorage to recover pending changes. Tabs in the same browser profile at cad.hinagata.app share this library. A random user ID and your chosen display name can appear in the history of several projects. Changing your name leaves earlier entries intact.</p>
+      <p>Local data stays until you delete it or the browser clears it. History and backups can retain older files. The editor waits at least 30 days after identifying an unused attachment before removing it on a later start.</p>
+      <p>The editor stores session access keys locally. Any relay password you enter is saved in plain text in local settings. Someone with access to your profile could use them. A project export includes history and available attachments but leaves out these credentials. Export important projects and close all editor tabs before clearing site data for cad.hinagata.app. Clearing it can erase your library and your ability to rejoin.</p>
+
+      <h2 id="sharing">When you share a project</h2>
+      <p>Before admission, the host receives the guest’s display name and user ID. The guest sees the host’s name. Their devices can learn each other’s IP addresses. Compare request codes over a trusted channel before admitting someone.</p>
+      <p>Once admitted, participants exchange project data over encrypted WebRTC connections. They can receive every branch, edit history, author details, comments and original attachments, including file metadata. They can see draft previews before you accept a change. Offline changes can sync later. Check earlier versions and other people’s information before sharing, especially with participants outside the European Economic Area (EEA).</p>
+      <p>Replacing a code leaves existing access in place. Removing a guest or ending the session cannot recall copies. Hosting can resume automatically when you reopen the editor. Guests can reconnect when they open the project. For up to 30 days after a code change or the end of a session, the host’s editor can still contact the service to notify returning guests.</p>
+
+      <h2 id="connections">How devices connect</h2>
+      <p>A session server helps the two devices find each other. The editor defaults to signal.hinagata.app. Cloudflare forwards the connection through a tunnel to our server. Both can see your IP address, connection times, message sizes, room and connection identifiers, and the first half of the session code or a return identifier. The host’s editor saves a random identifier for the session. It reuses that identifier when the host reopens the editor or changes the code, so the server can link those requests. The devices encrypt their connection details. Neither service receives your project or the second half of the code.</p>
+      <p>Our session server keeps no connection history. It holds each introduction in memory for up to two minutes and reserves rooms for ten minutes after detecting a host disconnect. To limit abuse, it counts open connections, room openings, join attempts and bytes received per IPv4 address or IPv6 network (/64). These counts expire once the last connection closes and the one-minute counting window ends.</p>
+      <p>Logging is disabled for our signaling, proxy and tunnel containers. The proxy can keep the last malformed request or response, including headers, in memory until replaced or restarted. Cloudflare can log connection and security events separately. Its retention depends on the purpose, the type of data and legal requirements.</p>
+      <p>You can change or clear the service in Connection settings. A guest can use the host’s service for a single session. The editor remembers it for return visits. We provide no address discovery (STUN) or relay (TURN) service. Another service may offer STUN, which sees your IP address and port. Either participant can configure a relay. It can receive credentials and connection data during setup and forward encrypted traffic, seeing addresses, timing and volume. Check the operator’s privacy terms first.</p>
+
+      <h2>Contact and legal grounds</h2>
+      <p>If you email us, we and our email provider receive your address, message and attachments. We keep correspondence until the matter is resolved and longer only where required by law or needed for legal claims.</p>
+      <p>Under Article 6(1)(f) of the <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR</a>, our legitimate interests are to deliver the site reliably, protect it against abuse, help you save and share work as requested and answer general enquiries. We process requests to exercise your data protection rights to meet our legal obligations under Article 6(1)(c).</p>
+      <p>We rely on <a href="https://www.gesetze-im-internet.de/ttdsg/__25.html" lang="de">§ 25 Abs. 2 Nr. 2 TDDDG</a> for device storage and access strictly necessary for features you request. You have no legal or contractual duty to provide data. Without connection data we cannot deliver pages or connect a session. You can work without sharing. We make no automated decisions with legal or similarly significant effects on you.</p>
+
+      <h2>Processing outside the EEA</h2>
+      <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> may process data in the US and other countries. Both report certification under the EU-US Data Privacy Framework. The European Commission’s adequacy decision covers transfers to participating US recipients within that framework. For transfers without an adequacy decision, the providers describe EU standard contractual clauses as a safeguard. Contact us for a copy of the applicable safeguards.</p>
+
+      <h2 id="rights">Your rights</h2>
+      <p>Use the contact details in the <a href="../impressum/">legal notice</a> to request access, correction, erasure, restriction or, where applicable, a portable copy of your data. You can complain to a data protection authority, including where you live or work or where you believe a breach occurred.</p>
+      <section class="objection">
+        <h2>Your right to object</h2>
+        <p>You can object at any time to processing based on legitimate interests for reasons relating to your particular situation. We will stop unless we demonstrate compelling legitimate grounds that override your interests, rights and freedoms or need the data to establish, exercise or defend legal claims.</p>
+      </section>
+    </main>
+  </body>
+</html>
