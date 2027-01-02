@@ -50,7 +50,8 @@ class ImpressumTest(unittest.TestCase):
         for html in (self.render({}, "--preview"), self.render(CONTACT)):
             self.assertCountEqual(
                 re.findall(r'(?:href|src)="([^"]*)"', html),
-                ["../", "../mark.svg", "../favicon.svg", "../style.css"],
+                ["../", "../mark.svg", "../favicon.svg", "../style.css",
+                 "../datenschutz/", "../privacy/"],
             )
 
     def test_preview_ignores_environment_and_is_replaced(self):

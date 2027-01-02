@@ -16,6 +16,7 @@
       h2 { margin: 28px 0 8px; font: 600 18px/1.5 "Fira Sans", system-ui, sans-serif; letter-spacing: normal; }
       span { font-weight: 400; color: var(--quiet); }
       address, p { font-style: normal; white-space: pre-line; }
+      nav { border-top: var(--thin); margin-top: 32px; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 20px; color: var(--teal); }
       .preview { color: var(--teal); font-weight: 600; }
       .details:not(:empty) { border-top: var(--thin); margin-top: 32px; padding-top: 24px; }
     </style>
@@ -30,6 +31,10 @@
       <h2>E-Mail <span lang="en">/ Email</span></h2>
       <p>$email</p>
       <p class="details">$details</p>
+      <nav aria-label="Datenschutz">
+        <a href="../datenschutz/">Datenschutz</a>
+        <a href="../privacy/" lang="en" hreflang="en">Privacy</a>
+      </nav>
     </main>
   </body>
 </html>
