@@ -56,6 +56,8 @@ jobs:
           IMPRESSUM_EMAIL: ${{ secrets.IMPRESSUM_EMAIL }}
           IMPRESSUM_DETAILS: ${{ secrets.IMPRESSUM_DETAILS }}
         run: python3 -I ci/impressum.py _site
+      - name: Version stylesheets and scripts for this deployment
+        run: python3 -I ci/version_assets.py _site "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         if: inputs.publish
         with:
