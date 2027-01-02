@@ -60,6 +60,34 @@ class AssemblyTest(unittest.TestCase):
         for file in ("assemble.sh", "pack-lamp.mjs", "CNAME", "robots.txt", "app"):
             self.assertFalse((self.out / file).exists())
 
+    def test_version_styles_and_the_whole_module_graph(self):
+        self.home.write_text(
+            '<link href="style.css"><script>import("./main.js");'
+            'const preload = ["lamp.js", `scenes/${name}.js`];</script>'
+            '<a href="https://example.org/sample.js">External</a><script src="//cdn.example.org/x.js"></script>'
+            + self.home.read_text()
+        )
+        (self.site / "main.js").write_text('import "./scenes/model.js";')
+        (self.site / "scenes/model.js").write_text('import "../lamp.js";')
+        self.build()
+        ci = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, "-I", ci / "impressum.py", self.out, "--preview"],
+                       check=True)
+        subprocess.run([sys.executable, "-I", ci / "version_assets.py", self.out, "123-2"],
+                       check=True)
+        html = (self.out / "index.html").read_text()
+        for url in ("style.css", "./main.js", "lamp.js", "scenes/${name}.js"):
+            self.assertIn(url + "?v=123-2", html)
+        self.assertIn('href="https://example.org/sample.js"', html)
+        self.assertIn('src="//cdn.example.org/x.js"', html)
+        self.assertIn('"./scenes/model.js?v=123-2"', (self.out / "main.js").read_text())
+        self.assertIn('"../lamp.js?v=123-2"', (self.out / "scenes/model.js").read_text())
+        for page in ("privacy", "datenschutz", "impressum"):
+            body = (self.out / page / "index.html").read_text()
+            self.assertIn('../style.css?v=123-2', body)
+            if page != "impressum":
+                self.assertIn('../privacy.css?v=123-2', body)
+
     def test_privacy_pages(self):
         self.build()
         self.assertTrue((self.out / "privacy.css").is_file())

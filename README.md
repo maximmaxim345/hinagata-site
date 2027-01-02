@@ -12,6 +12,7 @@ To test locally with a checkout of the application next to this repository, use 
 python3 -B -m unittest discover -s ci/tests
 python3 -I ci/assemble.py ../hinagata _site
 python3 -I ci/impressum.py _site --preview
+python3 -I ci/version_assets.py _site 1-1
 ```
 
 The hosting repository supplies the English and German notices at `privacy/` and `datenschutz/`. Both link to the Impressum for the controller’s contact details. Review both translations whenever hosting, storage or session handling changes.
